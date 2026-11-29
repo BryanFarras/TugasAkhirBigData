@@ -38,14 +38,13 @@ services:
     restart: unless-stopped
 
   hbase:
-    image: harisekhon/hbase:2.6
+    build: ./docker/hbase
+    image: bigdata-hbase:2.6.7
     container_name: hbase
     hostname: hbase
     ports:
       - "16010:16010" # HMaster Web UI
       - "9090:9090"   # HBase Thrift RPC server (FastAPI happybase)
-    environment:
-      HBASE_MANAGES_ZK: "true"
     networks:
       - bigdata-net
     restart: unless-stopped
