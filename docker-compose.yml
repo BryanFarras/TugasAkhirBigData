@@ -171,6 +171,8 @@ services:
       - "10002:10002" # HiveServer2 Web UI
     environment:
       SERVICE_NAME: hiveserver2
+      # Tez berjalan lokal di dalam HiveServer2; heap bawaan 1 GB terlalu kecil.
+      SERVICE_OPTS: -Xmx3G
     volumes:
       - ./data:/data
     healthcheck:
