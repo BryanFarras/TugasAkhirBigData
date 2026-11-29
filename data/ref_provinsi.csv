@@ -1,39 +1,39 @@
-provinsi,pulau,luas_gambut_ha
-Aceh,Sumatera,24000
-Bali,Bali & Nusa Tenggara,
-Banten,Jawa,
-Bengkulu,Sumatera,
-DI Yogyakarta,Jawa,
-DKI Jakarta,Jawa,
-Gorontalo,Sulawesi,7400
-Jambi,Sumatera,68000
-Jawa Barat,Jawa,4500
-Jawa Tengah,Jawa,3800
-Jawa Timur,Jawa,5200
-Kalimantan Barat,Kalimantan,78000
-Kalimantan Selatan,Kalimantan,54000
-Kalimantan Tengah,Kalimantan,96000
-Kalimantan Timur,Kalimantan,46000
-Kalimantan Utara,Kalimantan,29000
-Kepulauan Bangka Belitung,Sumatera,31000
-Kepulauan Riau,Sumatera,
-Lampung,Sumatera,22000
-Maluku,Kepulauan Maluku,16800
-Maluku Utara,Kepulauan Maluku,11500
-Nusa Tenggara Barat,Bali & Nusa Tenggara,2500
-Nusa Tenggara Timur,Bali & Nusa Tenggara,3100
-Papua,Papua,39000
-Papua Barat,Papua,42000
-Papua Barat Daya,Papua,
-Papua Pegunungan,Papua,
-Papua Selatan,Papua,88000
-Papua Tengah,Papua,36000
-Riau,Sumatera,92000
-Sulawesi Barat,Sulawesi,
-Sulawesi Selatan,Sulawesi,14200
-Sulawesi Tengah,Sulawesi,19500
-Sulawesi Tenggara,Sulawesi,21000
-Sulawesi Utara,Sulawesi,6200
-Sumatera Barat,Sumatera,14000
-Sumatera Selatan,Sumatera,84000
-Sumatera Utara,Sumatera,18500
+provinsi,pulau,wilayah_gambut,luas_gambut_ha
+Aceh,Sumatera,Aceh,215704
+Bali,Bali & Nusa Tenggara,,
+Banten,Jawa,,
+Bengkulu,Sumatera,Bengkulu,8052
+DI Yogyakarta,Jawa,,
+DKI Jakarta,Jawa,,
+Gorontalo,Sulawesi,,
+Jambi,Sumatera,Jambi,621089
+Jawa Barat,Jawa,,
+Jawa Tengah,Jawa,,
+Jawa Timur,Jawa,,
+Kalimantan Barat,Kalimantan,Kalimantan Barat,1680135
+Kalimantan Selatan,Kalimantan,Kalimantan Selatan,106271
+Kalimantan Tengah,Kalimantan,Kalimantan Tengah,2659234
+Kalimantan Timur,Kalimantan,Kalimantan Timur (termasuk Kalimantan Utara),332265
+Kalimantan Utara,Kalimantan,Kalimantan Timur (termasuk Kalimantan Utara),332265
+Kepulauan Bangka Belitung,Sumatera,Kepulauan Bangka Belitung,42568
+Kepulauan Riau,Sumatera,Kepulauan Riau,8186
+Lampung,Sumatera,Lampung,49331
+Maluku,Kepulauan Maluku,,
+Maluku Utara,Kepulauan Maluku,,
+Nusa Tenggara Barat,Bali & Nusa Tenggara,,
+Nusa Tenggara Timur,Bali & Nusa Tenggara,,
+Papua,Papua,Papua (sebelum pemekaran),2644438
+Papua Barat,Papua,Papua Barat (sebelum pemekaran),1046483
+Papua Barat Daya,Papua,Papua Barat (sebelum pemekaran),1046483
+Papua Pegunungan,Papua,Papua (sebelum pemekaran),2644438
+Papua Selatan,Papua,Papua (sebelum pemekaran),2644438
+Papua Tengah,Papua,Papua (sebelum pemekaran),2644438
+Riau,Sumatera,Riau,3867413
+Sulawesi Barat,Sulawesi,,
+Sulawesi Selatan,Sulawesi,,
+Sulawesi Tengah,Sulawesi,,
+Sulawesi Tenggara,Sulawesi,,
+Sulawesi Utara,Sulawesi,,
+Sumatera Barat,Sumatera,Sumatera Barat,100687
+Sumatera Selatan,Sumatera,Sumatera Selatan,1262385
+Sumatera Utara,Sumatera,Sumatera Utara,261234

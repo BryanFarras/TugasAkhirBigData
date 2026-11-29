@@ -40,6 +40,8 @@ def provinces() -> dict[str, dict]:
         return {
             row["provinsi"]: {
                 "pulau": row["pulau"],
+                # Luas milik wilayah gambut; bisa dipakai bersama oleh beberapa provinsi.
+                "wilayah_gambut": row["wilayah_gambut"] or None,
                 "luas_gambut_ha": float(row["luas_gambut_ha"]) if row["luas_gambut_ha"] else None,
             }
             for row in csv.DictReader(handle)
@@ -47,7 +49,8 @@ def provinces() -> dict[str, dict]:
 
 
 def region(latitude: float, longitude: float) -> dict:
-    """Provinsi, pulau, dan luas gambut provinsi untuk satu titik."""
+    """Provinsi, pulau, dan wilayah gambut untuk satu titik."""
     name = province_cells().get(cell_id(latitude, longitude), UNMAPPED)
-    attributes = provinces().get(name, {"pulau": UNMAPPED, "luas_gambut_ha": None})
+    unknown = {"pulau": UNMAPPED, "wilayah_gambut": None, "luas_gambut_ha": None}
+    attributes = provinces().get(name, unknown)
     return {"provinsi": name, **attributes}

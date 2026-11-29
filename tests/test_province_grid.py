@@ -4,6 +4,9 @@
 
 Titik-titik ini tidak berasal dari poligon pembangun tabel, jadi menjadi cek independen.
 """
+import csv
+
+from storage.build_province_grid import PEAT_PATH
 from storage.geo import province_cells, provinces, region
 
 CITIES = {
@@ -49,7 +52,20 @@ def main() -> None:
     assert len(provinces()) == 38, len(provinces())
     assert set(province_cells().values()) == set(provinces())
     assert region(0.0, 96.0)["provinsi"] == "Tidak Terpetakan"  # laut lepas
-    print(f"TEST PASS province grid ({len(CITIES)} kota)")
+    # Jumlah per pulau harus sama dengan total yang tercetak di tabel sumber.
+    totals = {"Sumatera": 6_436_649, "Kalimantan": 4_777_905, "Papua": 3_690_921}
+    with PEAT_PATH.open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    summed = {
+        island: sum(int(r["luas_gambut_ha"]) for r in rows if r["pulau"] == island)
+        for island in totals
+    }
+    assert summed == totals, summed
+    assert region(0.507, 101.448)["luas_gambut_ha"] == 3_867_413  # Riau
+    assert region(-8.493, 140.404)["wilayah_gambut"] == "Papua (sebelum pemekaran)"
+    assert region(-6.200, 106.817)["luas_gambut_ha"] is None  # Jakarta tidak dicakup
+
+    print(f"TEST PASS province grid ({len(CITIES)} kota, total gambut cocok)")
 
 
 if __name__ == "__main__":

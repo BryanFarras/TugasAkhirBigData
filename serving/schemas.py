@@ -23,6 +23,7 @@ class Hotspot(BaseModel):
     is_critical: bool
     provinsi: str | None = None
     pulau: str | None = None
+    wilayah_gambut: str | None = None
     luas_gambut_ha: float | None = None
 
 

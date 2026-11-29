@@ -4,8 +4,10 @@
 
 Tiap sel diuji pada 5x5 titik dan diberi provinsi mayoritas. Sel pesisir tanpa titik
 di daratan, tetapi bersebelahan dengan sel berlabel, mengikuti mayoritas tetangganya.
-Luas gambut diambil per provinsi dari ``ref_grid_provinsi.csv`` (sumber aslinya belum
-terverifikasi); provinsi yang tidak ada di tabel itu dibiarkan kosong.
+Luas gambut diambil dari ``ref_gambut_2011.csv``. Tabel sumbernya memakai provinsi tahun
+2011, jadi provinsi hasil pemekaran berbagi satu wilayah gambut: angkanya adalah luas
+seluruh wilayah itu dan tidak boleh dijumlahkan antar provinsi. Provinsi di luar
+Sumatera, Kalimantan, dan Papua dibiarkan kosong karena tidak dicakup sumbernya.
 """
 import collections
 import csv
@@ -15,7 +17,7 @@ from storage.geo import (
     CELLS_PATH, CELLS_PER_DEGREE, LAT_OFFSET, LAT_RANGE, LON_RANGE, PROVINCES_PATH, ROOT,
 )
 
-OLD_REF = ROOT / "data/ref_grid_provinsi.csv"
+PEAT_PATH = ROOT / "data/ref_gambut_2011.csv"
 SAMPLES = 5
 ISLANDS = {
     "Sumatera": ("Aceh", "Bengkulu", "Jambi", "Kepulauan Bangka Belitung", "Kepulauan Riau",
@@ -65,14 +67,20 @@ def coastal_cells(labels: dict) -> dict[tuple[int, int], str]:
 
 
 def write_provinces() -> None:
-    with OLD_REF.open(newline="") as handle:
-        peat = {row["provinsi"]: row["luas_gambut_ha"] for row in csv.DictReader(handle)}
+    with PEAT_PATH.open(newline="") as handle:
+        peat = {
+            province: (row["wilayah_gambut"], row["luas_gambut_ha"])
+            for row in csv.DictReader(handle)
+            for province in row["provinsi_sekarang"].split(";")
+        }
     island = {name: group for group, names in ISLANDS.items() for name in names}
     names = set(ADM1_NAMES.values()) | set(PAPUA_DISTRICTS)
     with PROVINCES_PATH.open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(["provinsi", "pulau", "luas_gambut_ha"])
-        writer.writerows([name, island[name], peat.get(name, "")] for name in sorted(names))
+        writer.writerow(["provinsi", "pulau", "wilayah_gambut", "luas_gambut_ha"])
+        writer.writerows(
+            [name, island[name], *peat.get(name, ("", ""))] for name in sorted(names)
+        )
 
 
 def main() -> None:
