@@ -1,0 +1,911 @@
+{
+ "raw_rows_by_file": {
+  "viirs-jpss1_2018_Indonesia.csv": 181069,
+  "viirs-jpss1_2019_Indonesia.csv": 437645,
+  "viirs-jpss1_2020_Indonesia.csv": 93213,
+  "viirs-jpss1_2021_Indonesia.csv": 71063,
+  "viirs-jpss1_2022_Indonesia.csv": 63803,
+  "viirs-jpss1_2023_Indonesia.csv": 250312,
+  "viirs-jpss1_2024_Indonesia.csv": 116040,
+  "viirs-jpss1_2025_Indonesia.csv": 94458,
+  "viirs-snpp_2012_Indonesia.csv": 318613,
+  "viirs-snpp_2013_Indonesia.csv": 257222,
+  "viirs-snpp_2014_Indonesia.csv": 555597,
+  "viirs-snpp_2015_Indonesia.csv": 875824,
+  "viirs-snpp_2016_Indonesia.csv": 117250,
+  "viirs-snpp_2017_Indonesia.csv": 90849,
+  "viirs-snpp_2018_Indonesia.csv": 191173,
+  "viirs-snpp_2019_Indonesia.csv": 437281,
+  "viirs-snpp_2020_Indonesia.csv": 91536,
+  "viirs-snpp_2021_Indonesia.csv": 68325,
+  "viirs-snpp_2022_Indonesia.csv": 57220,
+  "viirs-snpp_2023_Indonesia.csv": 253388,
+  "viirs-snpp_2024_Indonesia.csv": 104186,
+  "viirs-snpp_2025_Indonesia.csv": 96056
+ },
+ "rejected_by_reason": [],
+ "valid_rows": 4822123,
+ "distinct_detections": 4822123,
+ "normalized": {
+  "rows": 4822123,
+  "distinct_ids": 4822123,
+  "distinct_dates": 5094,
+  "first_date": "2012-01-20",
+  "last_date": "2025-12-31"
+ },
+ "by_year_satellite": [
+  {
+   "acq_year": 2012,
+   "satellite": "N",
+   "count": 318613
+  },
+  {
+   "acq_year": 2013,
+   "satellite": "N",
+   "count": 257222
+  },
+  {
+   "acq_year": 2014,
+   "satellite": "N",
+   "count": 555597
+  },
+  {
+   "acq_year": 2015,
+   "satellite": "N",
+   "count": 875824
+  },
+  {
+   "acq_year": 2016,
+   "satellite": "N",
+   "count": 117250
+  },
+  {
+   "acq_year": 2017,
+   "satellite": "N",
+   "count": 90849
+  },
+  {
+   "acq_year": 2018,
+   "satellite": "N",
+   "count": 191173
+  },
+  {
+   "acq_year": 2018,
+   "satellite": "N20",
+   "count": 181069
+  },
+  {
+   "acq_year": 2019,
+   "satellite": "N",
+   "count": 437281
+  },
+  {
+   "acq_year": 2019,
+   "satellite": "N20",
+   "count": 437645
+  },
+  {
+   "acq_year": 2020,
+   "satellite": "N",
+   "count": 91536
+  },
+  {
+   "acq_year": 2020,
+   "satellite": "N20",
+   "count": 93213
+  },
+  {
+   "acq_year": 2021,
+   "satellite": "N",
+   "count": 68325
+  },
+  {
+   "acq_year": 2021,
+   "satellite": "N20",
+   "count": 71063
+  },
+  {
+   "acq_year": 2022,
+   "satellite": "N",
+   "count": 57220
+  },
+  {
+   "acq_year": 2022,
+   "satellite": "N20",
+   "count": 63803
+  },
+  {
+   "acq_year": 2023,
+   "satellite": "N",
+   "count": 253388
+  },
+  {
+   "acq_year": 2023,
+   "satellite": "N20",
+   "count": 250312
+  },
+  {
+   "acq_year": 2024,
+   "satellite": "N",
+   "count": 104186
+  },
+  {
+   "acq_year": 2024,
+   "satellite": "N20",
+   "count": 116040
+  },
+  {
+   "acq_year": 2025,
+   "satellite": "N",
+   "count": 96056
+  },
+  {
+   "acq_year": 2025,
+   "satellite": "N20",
+   "count": 94458
+  }
+ ],
+ "by_source_type": [
+  {
+   "source_type": 0,
+   "count": 4554085
+  },
+  {
+   "source_type": 1,
+   "count": 71822
+  },
+  {
+   "source_type": 2,
+   "count": 170874
+  },
+  {
+   "source_type": 3,
+   "count": 25342
+  }
+ ],
+ "by_confidence": [
+  {
+   "confidence": "high",
+   "count": 149817
+  },
+  {
+   "confidence": "low",
+   "count": 297943
+  },
+  {
+   "confidence": "nominal",
+   "count": 4106325
+  }
+ ],
+ "vegetation_rows": 4554085,
+ "critical_rows": 47507,
+ "frp_quantiles": [
+  0.0,
+  2.51,
+  4.73,
+  8.6,
+  26.18,
+  64.78,
+  1951.3
+ ],
+ "frp_mean": 8.301262082284486,
+ "unmapped_rows": 684701,
+ "unmapped_cells": [
+  {
+   "grid_id": "g091101",
+   "count": 107281,
+   "total_frp": 1018304.7
+  },
+  {
+   "grid_id": "g091100",
+   "count": 62148,
+   "total_frp": 514199.6
+  },
+  {
+   "grid_id": "g090102",
+   "count": 48825,
+   "total_frp": 364192.3
+  },
+  {
+   "grid_id": "g089101",
+   "count": 43489,
+   "total_frp": 365734.3
+  },
+  {
+   "grid_id": "g091109",
+   "count": 38748,
+   "total_frp": 383087.7
+  },
+  {
+   "grid_id": "g090103",
+   "count": 30750,
+   "total_frp": 180197.6
+  },
+  {
+   "grid_id": "g091102",
+   "count": 29706,
+   "total_frp": 248868.5
+  },
+  {
+   "grid_id": "g090101",
+   "count": 28424,
+   "total_frp": 177412.2
+  },
+  {
+   "grid_id": "g091099",
+   "count": 17638,
+   "total_frp": 153658.5
+  },
+  {
+   "grid_id": "g087101",
+   "count": 17483,
+   "total_frp": 144016.8
+  },
+  {
+   "grid_id": "g092098",
+   "count": 16167,
+   "total_frp": 133217.3
+  },
+  {
+   "grid_id": "g094096",
+   "count": 15642,
+   "total_frp": 127349.7
+  },
+  {
+   "grid_id": "g090100",
+   "count": 15187,
+   "total_frp": 137832.7
+  },
+  {
+   "grid_id": "g091098",
+   "count": 11558,
+   "total_frp": 122708.7
+  },
+  {
+   "grid_id": "g088101",
+   "count": 11355,
+   "total_frp": 124153.4
+  },
+  {
+   "grid_id": "g092097",
+   "count": 10373,
+   "total_frp": 84650.7
+  },
+  {
+   "grid_id": "g082126",
+   "count": 9723,
+   "total_frp": 46972.4
+  },
+  {
+   "grid_id": "g093108",
+   "count": 9720,
+   "total_frp": 104755.0
+  },
+  {
+   "grid_id": "g094097",
+   "count": 9565,
+   "total_frp": 72696.0
+  },
+  {
+   "grid_id": "g092099",
+   "count": 9539,
+   "total_frp": 64337.5
+  },
+  {
+   "grid_id": "g090099",
+   "count": 9221,
+   "total_frp": 61660.3
+  },
+  {
+   "grid_id": "g093098",
+   "count": 8797,
+   "total_frp": 47119.4
+  },
+  {
+   "grid_id": "g081119",
+   "count": 7528,
+   "total_frp": 55374.9
+  },
+  {
+   "grid_id": "g094095",
+   "count": 6412,
+   "total_frp": 51483.2
+  },
+  {
+   "grid_id": "g093096",
+   "count": 6411,
+   "total_frp": 53005.9
+  },
+  {
+   "grid_id": "g090108",
+   "count": 6409,
+   "total_frp": 48469.9
+  },
+  {
+   "grid_id": "g095095",
+   "count": 6228,
+   "total_frp": 41892.6
+  },
+  {
+   "grid_id": "g093097",
+   "count": 5089,
+   "total_frp": 31457.1
+  },
+  {
+   "grid_id": "g081115",
+   "count": 4600,
+   "total_frp": 36180.1
+  },
+  {
+   "grid_id": "g093117",
+   "count": 4405,
+   "total_frp": 32871.3
+  },
+  {
+   "grid_id": "g090113",
+   "count": 4238,
+   "total_frp": 59229.7
+  },
+  {
+   "grid_id": "g081130",
+   "count": 4158,
+   "total_frp": 26664.9
+  },
+  {
+   "grid_id": "g089100",
+   "count": 4045,
+   "total_frp": 31800.2
+  },
+  {
+   "grid_id": "g092101",
+   "count": 3655,
+   "total_frp": 26377.9
+  },
+  {
+   "grid_id": "g091112",
+   "count": 3398,
+   "total_frp": 48287.8
+  },
+  {
+   "grid_id": "g091104",
+   "count": 3249,
+   "total_frp": 24568.8
+  },
+  {
+   "grid_id": "g086101",
+   "count": 3138,
+   "total_frp": 25357.8
+  },
+  {
+   "grid_id": "g091110",
+   "count": 2694,
+   "total_frp": 37346.1
+  },
+  {
+   "grid_id": "g091115",
+   "count": 2441,
+   "total_frp": 40664.6
+  },
+  {
+   "grid_id": "g082125",
+   "count": 2399,
+   "total_frp": 12386.4
+  },
+  {
+   "grid_id": "g094117",
+   "count": 2389,
+   "total_frp": 16360.4
+  },
+  {
+   "grid_id": "g095096",
+   "count": 2352,
+   "total_frp": 13218.0
+  },
+  {
+   "grid_id": "g085140",
+   "count": 2325,
+   "total_frp": 19909.3
+  },
+  {
+   "grid_id": "g088100",
+   "count": 2270,
+   "total_frp": 14416.0
+  },
+  {
+   "grid_id": "g086136",
+   "count": 2059,
+   "total_frp": 13280.4
+  },
+  {
+   "grid_id": "g085102",
+   "count": 1989,
+   "total_frp": 11908.3
+  },
+  {
+   "grid_id": "g089119",
+   "count": 1682,
+   "total_frp": 10791.0
+  },
+  {
+   "grid_id": "g091114",
+   "count": 1594,
+   "total_frp": 26863.1
+  },
+  {
+   "grid_id": "g081128",
+   "count": 1461,
+   "total_frp": 8316.5
+  },
+  {
+   "grid_id": "g086118",
+   "count": 1224,
+   "total_frp": 8158.9
+  },
+  {
+   "grid_id": "g090118",
+   "count": 1220,
+   "total_frp": 9619.3
+  },
+  {
+   "grid_id": "g089099",
+   "count": 1165,
+   "total_frp": 6416.6
+  },
+  {
+   "grid_id": "g092115",
+   "count": 1101,
+   "total_frp": 18465.9
+  },
+  {
+   "grid_id": "g095097",
+   "count": 993,
+   "total_frp": 3874.2
+  },
+  {
+   "grid_id": "g088134",
+   "count": 945,
+   "total_frp": 5365.4
+  },
+  {
+   "grid_id": "g093115",
+   "count": 940,
+   "total_frp": 11488.8
+  },
+  {
+   "grid_id": "g082127",
+   "count": 924,
+   "total_frp": 6647.7
+  },
+  {
+   "grid_id": "g084120",
+   "count": 911,
+   "total_frp": 4851.2
+  },
+  {
+   "grid_id": "g086139",
+   "count": 908,
+   "total_frp": 6166.0
+  },
+  {
+   "grid_id": "g090097",
+   "count": 883,
+   "total_frp": 4505.0
+  },
+  {
+   "grid_id": "g086140",
+   "count": 810,
+   "total_frp": 3895.0
+  },
+  {
+   "grid_id": "g091097",
+   "count": 779,
+   "total_frp": 4901.2
+  },
+  {
+   "grid_id": "g082115",
+   "count": 680,
+   "total_frp": 4455.7
+  },
+  {
+   "grid_id": "g091122",
+   "count": 661,
+   "total_frp": 3831.2
+  },
+  {
+   "grid_id": "g080116",
+   "count": 629,
+   "total_frp": 4889.3
+  },
+  {
+   "grid_id": "g083131",
+   "count": 580,
+   "total_frp": 3769.5
+  },
+  {
+   "grid_id": "g094108",
+   "count": 515,
+   "total_frp": 3612.0
+  },
+  {
+   "grid_id": "g089120",
+   "count": 513,
+   "total_frp": 2612.7
+  },
+  {
+   "grid_id": "g088131",
+   "count": 495,
+   "total_frp": 1804.1
+  },
+  {
+   "grid_id": "g094098",
+   "count": 479,
+   "total_frp": 1868.4
+  },
+  {
+   "grid_id": "g087118",
+   "count": 476,
+   "total_frp": 2798.3
+  },
+  {
+   "grid_id": "g084102",
+   "count": 469,
+   "total_frp": 2697.8
+  },
+  {
+   "grid_id": "g094116",
+   "count": 449,
+   "total_frp": 2968.0
+  },
+  {
+   "grid_id": "g081110",
+   "count": 436,
+   "total_frp": 1672.6
+  },
+  {
+   "grid_id": "g081129",
+   "count": 427,
+   "total_frp": 3691.6
+  },
+  {
+   "grid_id": "g079121",
+   "count": 417,
+   "total_frp": 1674.8
+  },
+  {
+   "grid_id": "g080118",
+   "count": 398,
+   "total_frp": 1752.8
+  },
+  {
+   "grid_id": "g079122",
+   "count": 398,
+   "total_frp": 1765.7
+  },
+  {
+   "grid_id": "g088128",
+   "count": 384,
+   "total_frp": 2108.3
+  },
+  {
+   "grid_id": "g093099",
+   "count": 374,
+   "total_frp": 1092.6
+  },
+  {
+   "grid_id": "g089132",
+   "count": 302,
+   "total_frp": 1486.5
+  },
+  {
+   "grid_id": "g084106",
+   "count": 181,
+   "total_frp": 580.8
+  },
+  {
+   "grid_id": "g092108",
+   "count": 177,
+   "total_frp": 1403.0
+  },
+  {
+   "grid_id": "g089136",
+   "count": 157,
+   "total_frp": 665.3
+  },
+  {
+   "grid_id": "g092127",
+   "count": 157,
+   "total_frp": 834.7
+  },
+  {
+   "grid_id": "g085135",
+   "count": 136,
+   "total_frp": 805.6
+  },
+  {
+   "grid_id": "g079119",
+   "count": 127,
+   "total_frp": 686.1
+  },
+  {
+   "grid_id": "g091120",
+   "count": 109,
+   "total_frp": 516.8
+  },
+  {
+   "grid_id": "g088099",
+   "count": 108,
+   "total_frp": 607.2
+  },
+  {
+   "grid_id": "g093106",
+   "count": 91,
+   "total_frp": 786.9
+  },
+  {
+   "grid_id": "g084103",
+   "count": 83,
+   "total_frp": 515.2
+  },
+  {
+   "grid_id": "g087138",
+   "count": 76,
+   "total_frp": 1229.8
+  },
+  {
+   "grid_id": "g085133",
+   "count": 75,
+   "total_frp": 414.3
+  },
+  {
+   "grid_id": "g088098",
+   "count": 75,
+   "total_frp": 389.5
+  },
+  {
+   "grid_id": "g087134",
+   "count": 67,
+   "total_frp": 287.8
+  },
+  {
+   "grid_id": "g087127",
+   "count": 66,
+   "total_frp": 475.0
+  },
+  {
+   "grid_id": "g087136",
+   "count": 66,
+   "total_frp": 324.9
+  },
+  {
+   "grid_id": "g087124",
+   "count": 64,
+   "total_frp": 407.4
+  },
+  {
+   "grid_id": "g085131",
+   "count": 60,
+   "total_frp": 263.6
+  },
+  {
+   "grid_id": "g089098",
+   "count": 60,
+   "total_frp": 284.9
+  },
+  {
+   "grid_id": "g093125",
+   "count": 57,
+   "total_frp": 198.3
+  },
+  {
+   "grid_id": "g092105",
+   "count": 57,
+   "total_frp": 268.6
+  },
+  {
+   "grid_id": "g082128",
+   "count": 49,
+   "total_frp": 220.4
+  },
+  {
+   "grid_id": "g087137",
+   "count": 48,
+   "total_frp": 826.7
+  },
+  {
+   "grid_id": "g092109",
+   "count": 47,
+   "total_frp": 291.2
+  },
+  {
+   "grid_id": "g088138",
+   "count": 45,
+   "total_frp": 174.6
+  },
+  {
+   "grid_id": "g094115",
+   "count": 45,
+   "total_frp": 576.3
+  },
+  {
+   "grid_id": "g087125",
+   "count": 44,
+   "total_frp": 252.3
+  },
+  {
+   "grid_id": "g084140",
+   "count": 42,
+   "total_frp": 216.2
+  },
+  {
+   "grid_id": "g090098",
+   "count": 34,
+   "total_frp": 317.7
+  },
+  {
+   "grid_id": "g086123",
+   "count": 32,
+   "total_frp": 179.0
+  },
+  {
+   "grid_id": "g092095",
+   "count": 32,
+   "total_frp": 123.9
+  },
+  {
+   "grid_id": "g083114",
+   "count": 29,
+   "total_frp": 137.0
+  },
+  {
+   "grid_id": "g092096",
+   "count": 28,
+   "total_frp": 115.7
+  },
+  {
+   "grid_id": "g084138",
+   "count": 28,
+   "total_frp": 219.0
+  },
+  {
+   "grid_id": "g088126",
+   "count": 28,
+   "total_frp": 280.5
+  },
+  {
+   "grid_id": "g084112",
+   "count": 27,
+   "total_frp": 111.2
+  },
+  {
+   "grid_id": "g089135",
+   "count": 27,
+   "total_frp": 83.4
+  },
+  {
+   "grid_id": "g083124",
+   "count": 26,
+   "total_frp": 113.0
+  },
+  {
+   "grid_id": "g084131",
+   "count": 23,
+   "total_frp": 177.6
+  },
+  {
+   "grid_id": "g085115",
+   "count": 23,
+   "total_frp": 142.0
+  },
+  {
+   "grid_id": "g087099",
+   "count": 23,
+   "total_frp": 76.9
+  },
+  {
+   "grid_id": "g094107",
+   "count": 19,
+   "total_frp": 117.1
+  },
+  {
+   "grid_id": "g087126",
+   "count": 17,
+   "total_frp": 99.0
+  },
+  {
+   "grid_id": "g087123",
+   "count": 15,
+   "total_frp": 81.5
+  },
+  {
+   "grid_id": "g091108",
+   "count": 13,
+   "total_frp": 58.1
+  },
+  {
+   "grid_id": "g093126",
+   "count": 10,
+   "total_frp": 35.6
+  },
+  {
+   "grid_id": "g086100",
+   "count": 8,
+   "total_frp": 53.0
+  },
+  {
+   "grid_id": "g087130",
+   "count": 8,
+   "total_frp": 28.1
+  },
+  {
+   "grid_id": "g092107",
+   "count": 8,
+   "total_frp": 64.0
+  },
+  {
+   "grid_id": "g084107",
+   "count": 6,
+   "total_frp": 21.4
+  },
+  {
+   "grid_id": "g094127",
+   "count": 4,
+   "total_frp": 17.9
+  },
+  {
+   "grid_id": "g084124",
+   "count": 4,
+   "total_frp": 22.0
+  },
+  {
+   "grid_id": "g093105",
+   "count": 3,
+   "total_frp": 6.6
+  },
+  {
+   "grid_id": "g088139",
+   "count": 3,
+   "total_frp": 13.0
+  },
+  {
+   "grid_id": "g091107",
+   "count": 2,
+   "total_frp": 18.6
+  },
+  {
+   "grid_id": "g086131",
+   "count": 2,
+   "total_frp": 6.2
+  },
+  {
+   "grid_id": "g085134",
+   "count": 2,
+   "total_frp": 19.8
+  },
+  {
+   "grid_id": "g086125",
+   "count": 2,
+   "total_frp": 3.6
+  },
+  {
+   "grid_id": "g090107",
+   "count": 1,
+   "total_frp": 5.0
+  },
+  {
+   "grid_id": "g091126",
+   "count": 1,
+   "total_frp": 4.2
+  },
+  {
+   "grid_id": "g087135",
+   "count": 1,
+   "total_frp": 2.7
+  },
+  {
+   "grid_id": "g088137",
+   "count": 1,
+   "total_frp": 3.7
+  }
+ ],
+ "vegetation_cells": 371
+}
