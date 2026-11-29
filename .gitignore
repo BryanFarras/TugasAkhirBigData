@@ -49,6 +49,7 @@ data/hotspot_100x.csv
 data/hotspot_lake.parquet/
 data/parquet_lake/
 data/lake/
+data/raw/
 data/hbase/
 
 # Logs and databases
