@@ -20,6 +20,7 @@ class Hotspot(BaseModel):
     confidence: str
     frp: float
     daynight: str | None = None
+    source_type: int | None = None
     is_critical: bool
     provinsi: str | None = None
     pulau: str | None = None

@@ -60,7 +60,11 @@ def finite_double(column: str):
 
 
 def normalize(raw: DataFrame) -> tuple[DataFrame, DataFrame]:
-    """Pisahkan baris valid (skema proyek) dan baris ditolak beserta alasannya."""
+    """Pisahkan baris valid (skema proyek) dan baris ditolak beserta alasannya.
+
+    Kolom di luar ``RAW_COLUMNS`` (jejak sumber, metadata pesan) ikut diteruskan.
+    """
+    extra = [c for c in raw.columns if c not in RAW_COLUMNS]
     typed = raw.select(
         *[finite_double(c) for c in NUMERIC],
         F.try_to_timestamp("acq_date", F.lit("yyyy-MM-dd")).cast("date").alias("acq_date"),
@@ -72,7 +76,7 @@ def normalize(raw: DataFrame) -> tuple[DataFrame, DataFrame]:
         F.col("type").try_cast("int").alias("source_type"),
         # Teks asli koordinat dipakai untuk hotspot_id agar tidak tergantung pembulatan float.
         F.concat_ws(",", "latitude", "longitude").alias("position"),
-        "source_file",
+        *extra,
     )
     required = (
         *NUMERIC, "acq_date", "acq_time", "satellite", "confidence", "daynight", "source_type"

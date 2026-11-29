@@ -5,7 +5,7 @@ from confluent_kafka.admin import AdminClient
 
 from serving import config, hbase_repo
 from serving.errors import DataSourceUnavailable
-from storage.hbase_sink import ALERT_TABLE, RECENT_TABLE, TABLE
+from storage.hbase_sink import TABLES
 
 
 def _status(ok: bool, detail: str) -> dict:
@@ -17,7 +17,7 @@ def check_hbase() -> dict:
         existing = {name.decode() for name in hbase_repo.run(lambda c: c.tables())}
     except DataSourceUnavailable as error:
         return _status(False, str(error))
-    missing = sorted({TABLE, RECENT_TABLE, ALERT_TABLE} - existing)
+    missing = sorted(set(TABLES) - existing)
     return _status(not missing, f"tabel belum ada: {', '.join(missing)}" if missing else "tersambung")
 
 

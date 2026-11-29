@@ -21,6 +21,11 @@ LON_RANGE = (94.5, 141.5)
 LAT_OFFSET = 90 * CELLS_PER_DEGREE
 
 
+def grid_id(latitude: float, longitude: float) -> str:
+    """Sel 1 derajat; harus sama dengan ``storage.firms.grid_id`` di sisi Spark."""
+    return f"g{math.floor(latitude) + 90:03d}{math.floor(longitude):03d}"
+
+
 def cell_id(latitude: float, longitude: float) -> str:
     """Harus sama dengan ``storage.firms.province_cell_id`` di sisi Spark."""
     row = math.floor(latitude * CELLS_PER_DEGREE) + LAT_OFFSET

@@ -11,6 +11,23 @@ x-healthcheck: &healthcheck
   timeout: 10s
   retries: 30
 
+x-spark: &spark
+  build: ./docker/spark
+  image: bigdata-spark:4.2.0
+  init: true
+  depends_on: &spark-dependencies
+    kafka:
+      condition: service_healthy
+    datanode:
+      condition: service_healthy
+    hbase:
+      condition: service_healthy
+  volumes:
+    - .:/app:ro
+  networks:
+    - bigdata-net
+  restart: unless-stopped
+
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
@@ -57,6 +74,27 @@ services:
     networks:
       - bigdata-net
     restart: unless-stopped
+
+  # Membuat topic dengan partisi dan retensi yang eksplisit, lalu selesai.
+  kafka-init:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        set -e
+        create() {
+          kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists \
+            --topic "$$1" --partitions "$$2" --replication-factor 1 --config retention.ms="$$3"
+        }
+        create hotspot-stream 3 604800000   # 7 hari
+        create hotspot-dlq 1 2592000000     # 30 hari
+        kafka-topics --bootstrap-server kafka:29092 --describe --topic 'hotspot-.*'
+    networks:
+      - bigdata-net
 
   namenode:
     <<: *hadoop
@@ -142,27 +180,27 @@ services:
       - bigdata-net
     restart: unless-stopped
 
+  # Container kerja untuk job batch dan tes: docker exec spark spark-submit ...
   spark:
-    build: ./docker/spark
-    image: bigdata-spark:4.2.0
+    <<: *spark
     container_name: spark
     hostname: spark
     command: ["sleep", "infinity"]
-    init: true
+
+  streaming:
+    <<: *spark
+    container_name: streaming
+    hostname: streaming
+    command: ["spark-submit", "--driver-memory", "2g", "streaming/spark_streaming.py"]
     depends_on:
-      kafka:
-        condition: service_healthy
-      datanode:
-        condition: service_healthy
-      hbase:
-        condition: service_healthy
+      <<: *spark-dependencies
+      kafka-init:
+        condition: service_completed_successfully
     ports:
-      - "4040:4040" # Spark UI (aktif selama ada job)
-    volumes:
-      - .:/app:ro
-    networks:
-      - bigdata-net
-    restart: unless-stopped
+      - "4040:4040" # Spark UI job streaming
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:4040/api/v1/applications"]
 
 volumes:
   zookeeper-data:
