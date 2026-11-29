@@ -20,6 +20,7 @@ SOURCE_TYPES = {
     3: "lepas pantai",
 }
 SATELLITES = {"N": "S-NPP", "N20": "NOAA-20"}
+UNMAPPED_LIMIT = 0.005
 
 
 def gate_checks(q: dict, manifest: dict[str, int]) -> list[tuple[str, bool, str]]:
@@ -29,6 +30,7 @@ def gate_checks(q: dict, manifest: dict[str, int]) -> list[tuple[str, bool, str]
     stored = q["normalized"]["rows"]
     expected = q["distinct_detections"]
     duplicates = q["valid_rows"] - expected
+    unmapped_share = q["unmapped_rows"] / max(q["vegetation_rows"], 1)
     return [
         ("Baris tiap file di Spark sama dengan manifes", raw == manifest,
          f"{len(raw)} file, {total:,} baris"),
@@ -38,6 +40,8 @@ def gate_checks(q: dict, manifest: dict[str, int]) -> list[tuple[str, bool, str]
          f"{stored:,} tersimpan, {expected:,} deteksi unik, {duplicates:,} duplikat"),
         ("hotspot_id unik", q["normalized"]["distinct_ids"] == stored,
          f"{q['normalized']['distinct_ids']:,} id untuk {stored:,} baris"),
+        (f"Titik tanpa provinsi di bawah {UNMAPPED_LIMIT:.1%}", unmapped_share < UNMAPPED_LIMIT,
+         f"{q['unmapped_rows']:,} deteksi vegetasi ({unmapped_share:.3%})"),
     ]
 
 
@@ -92,16 +96,13 @@ def render(q: dict, checks: list) -> str:
                [[r["confidence"], r["count"]] for r in q["by_confidence"]]),
         *table([*quantiles, "rata-rata"],
                [[*[round(v, 2) for v in quantiles.values()], round(q["frp_mean"], 2)]]),
-        "## Tabel referensi grid",
+        "## Per provinsi (kebakaran vegetasi, 2012-2025)",
         "",
-        f"- {q['unmapped_rows']:,} deteksi vegetasi ({100 * q['unmapped_rows'] / vegetation:.1f}%) "
-        f"berada di {len(q['unmapped_cells'])} sel yang tidak ada di `ref_grid_provinsi.csv`.",
+        "Provinsi ditentukan lewat tabel grid 0,1 derajat `data/ref_province_cells.csv`.",
         "",
-        "Sepuluh sel tak terpetakan dengan deteksi terbanyak:",
-        "",
-        *table(["grid_id", "Deteksi", "Total FRP (MW)"],
-               [[c["grid_id"], c["count"], f"{c['total_frp']:,.1f}"]
-                for c in q["unmapped_cells"][:10]]),
+        *table(["Provinsi", "Deteksi", "Darurat", "Total FRP (MW)"],
+               [[r["provinsi"], r["count"], r["critical"], f"{r['total_frp']:,.1f}"]
+                for r in q["by_province"]]),
     ]
     return "\n".join(lines)
 

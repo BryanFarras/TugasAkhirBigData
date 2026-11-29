@@ -7,7 +7,7 @@ from thriftpy2.thrift import TException
 
 from serving import config
 from serving.errors import DataSourceUnavailable
-from serving.ref_grid import ref_lookup
+from storage.geo import region
 from storage.hbase_sink import ALERT_TABLE, RECENT_TABLE, TABLE, is_critical
 
 _pool: happybase.ConnectionPool | None = None
@@ -49,7 +49,9 @@ def _to_hotspot(key: bytes, data: dict) -> dict:
     row.setdefault("hotspot_id", key.decode())
     row.setdefault("grid_id", row["hotspot_id"].split("#", 1)[0])
     row["is_critical"] = is_critical(row["confidence"], row["frp"])
-    return {**row, **ref_lookup().get(row["grid_id"], {})}
+    if "latitude" in row and "longitude" in row:
+        row.update(region(float(row["latitude"]), float(row["longitude"])))
+    return row
 
 
 def _newest(table_name: str, limit: int) -> list[dict]:

@@ -2,15 +2,14 @@
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
+from storage.geo import CELLS_PER_DEGREE, LAT_OFFSET, LAT_RANGE, LON_RANGE, UNMAPPED
+
 RAW_COLUMNS = (
     "latitude", "longitude", "bright_ti4", "scan", "track", "acq_date", "acq_time",
     "satellite", "instrument", "confidence", "version", "bright_ti5", "frp", "daynight", "type",
 )
 NUMERIC = ("latitude", "longitude", "bright_ti4", "scan", "track", "bright_ti5", "frp")
 CONFIDENCE = {"l": "low", "n": "nominal", "h": "high"}
-# Kotak batas wilayah Indonesia, sedikit dilonggarkan.
-LAT_RANGE = (-11.5, 6.5)
-LON_RANGE = (94.5, 141.5)
 # Kunci satu deteksi: satelit, waktu akuisisi, dan posisi piksel.
 DETECTION_KEY = ("satellite", "acq_date", "acq_time", "latitude", "longitude")
 
@@ -30,6 +29,28 @@ def grid_id(latitude, longitude):
     return F.format_string(
         "g%03d%03d", (F.floor(latitude) + 90).cast("int"), F.floor(longitude).cast("int")
     )
+
+
+def province_cell_id(latitude, longitude):
+    """Sel 0,1 derajat; harus sama dengan ``storage.geo.cell_id``."""
+    return F.format_string(
+        "c%04d%04d",
+        (F.floor(latitude * CELLS_PER_DEGREE) + LAT_OFFSET).cast("int"),
+        F.floor(longitude * CELLS_PER_DEGREE).cast("int"),
+    )
+
+
+def with_province(frame: DataFrame, cells: DataFrame, provinces: DataFrame) -> DataFrame:
+    """Tambahkan provinsi dan pulau lewat broadcast join ke tabel referensi kecil."""
+    reference = cells.join(provinces.select("provinsi", "pulau"), "provinsi").select(
+        "cell_id", "provinsi", "pulau"
+    )
+    keyed = frame.withColumn(
+        "cell_id", province_cell_id(F.col("latitude"), F.col("longitude"))
+    )
+    return (keyed.join(F.broadcast(reference), "cell_id", "left")
+        .fillna({"provinsi": UNMAPPED, "pulau": UNMAPPED})
+        .drop("cell_id"))
 
 
 def finite_double(column: str):

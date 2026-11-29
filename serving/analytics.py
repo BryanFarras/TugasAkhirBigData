@@ -1,5 +1,6 @@
 """Agregasi analitik dari Parquet lake, di-cache di memori selama beberapa detik."""
 import datetime as dt
+import math
 import threading
 import time
 
@@ -8,11 +9,10 @@ import pyarrow as pa
 
 from serving import config
 from serving.errors import DataSourceUnavailable
-from serving.ref_grid import ref_frame
+from storage.geo import UNMAPPED, cell_id, province_cells, provinces
 from storage.hbase_sink import ALERT_CONFIDENCE, ALERT_MIN_FRP
 
-UNMAPPED = "Tidak Terpetakan"
-_COLUMNS = ["grid_id", "acq_date", "confidence", "frp"]
+_COLUMNS = ["grid_id", "latitude", "longitude", "acq_date", "confidence", "frp"]
 _cache: tuple[float, pd.DataFrame] | None = None
 _cache_lock = threading.Lock()
 
@@ -28,9 +28,15 @@ def _read_lake() -> pd.DataFrame:
     frame["acq_date"] = pd.to_datetime(frame["acq_date"].astype(str))
     frame["frp"] = frame["frp"].astype(float)
     frame["critical"] = (frame["confidence"] == ALERT_CONFIDENCE) & (frame["frp"] >= ALERT_MIN_FRP)
-    merged = frame.merge(ref_frame()[["grid_id", "provinsi", "pulau"]], on="grid_id", how="left")
-    # groupby membuang nilai kosong, jadi grid di luar tabel referensi diberi label.
-    return merged.fillna({"provinsi": UNMAPPED, "pulau": UNMAPPED})
+    cells = [
+        cell_id(lat, lon) if math.isfinite(lat) and math.isfinite(lon) else None
+        for lat, lon in zip(frame["latitude"], frame["longitude"])
+    ]
+    # groupby membuang nilai kosong, jadi titik di luar tabel referensi diberi label.
+    frame["provinsi"] = pd.Series(cells, index=frame.index).map(province_cells()).fillna(UNMAPPED)
+    islands = {name: attributes["pulau"] for name, attributes in provinces().items()}
+    frame["pulau"] = frame["provinsi"].map(islands).fillna(UNMAPPED)
+    return frame
 
 
 def _hotspots() -> pd.DataFrame:

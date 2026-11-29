@@ -11,6 +11,7 @@ Sumber dan checksum tiap file ada di `data/firms_manifest.csv`.
 | Mentah = ditolak + valid | LULUS | 4,822,123 = 0 + 4,822,123 |
 | Tersimpan = valid dikurangi duplikat | LULUS | 4,822,123 tersimpan, 4,822,123 deteksi unik, 0 duplikat |
 | hotspot_id unik | LULUS | 4,822,123 id untuk 4,822,123 baris |
+| Titik tanpa provinsi di bawah 0.5% | LULUS | 114 deteksi vegetasi (0.003%) |
 
 ## Cakupan
 
@@ -60,21 +61,48 @@ Hanya jenis 0 yang dipakai untuk analisis kebakaran.
 |---|---|---|---|---|---|---|---|
 | 0.0 | 2.51 | 4.73 | 8.6 | 26.18 | 64.78 | 1951.3 | 8.3 |
 
-## Tabel referensi grid
+## Per provinsi (kebakaran vegetasi, 2012-2025)
 
-- 684,701 deteksi vegetasi (15.0%) berada di 143 sel yang tidak ada di `ref_grid_provinsi.csv`.
+Provinsi ditentukan lewat tabel grid 0,1 derajat `data/ref_province_cells.csv`.
 
-Sepuluh sel tak terpetakan dengan deteksi terbanyak:
-
-| grid_id | Deteksi | Total FRP (MW) |
-|---|---|---|
-| g091101 | 107,281 | 1,018,304.7 |
-| g091100 | 62,148 | 514,199.6 |
-| g090102 | 48,825 | 364,192.3 |
-| g089101 | 43,489 | 365,734.3 |
-| g091109 | 38,748 | 383,087.7 |
-| g090103 | 30,750 | 180,197.6 |
-| g091102 | 29,706 | 248,868.5 |
-| g090101 | 28,424 | 177,412.2 |
-| g091099 | 17,638 | 153,658.5 |
-| g087101 | 17,483 | 144,016.8 |
+| Provinsi | Deteksi | Darurat | Total FRP (MW) |
+|---|---|---|---|
+| Kalimantan Tengah | 659,724 | 7,051 | 5,526,598.8 |
+| Kalimantan Barat | 547,641 | 7,146 | 6,283,683.5 |
+| Sumatera Selatan | 483,876 | 9,008 | 4,370,472.2 |
+| Riau | 443,856 | 5,471 | 3,510,823.8 |
+| Nusa Tenggara Timur | 359,947 | 2,302 | 2,377,881.2 |
+| Papua Selatan | 284,747 | 2,584 | 2,371,449.6 |
+| Kalimantan Timur | 232,651 | 1,678 | 1,830,223.2 |
+| Kalimantan Selatan | 178,944 | 1,399 | 1,307,283.5 |
+| Jambi | 172,652 | 2,558 | 1,681,198.6 |
+| Nusa Tenggara Barat | 147,026 | 1,867 | 1,278,232.1 |
+| Jawa Timur | 114,929 | 469 | 543,614.6 |
+| Maluku | 87,185 | 527 | 563,152.7 |
+| Sulawesi Tengah | 86,830 | 597 | 647,546.5 |
+| Sumatera Utara | 76,460 | 558 | 581,426.9 |
+| Sulawesi Tenggara | 74,909 | 621 | 610,940.6 |
+| Kepulauan Bangka Belitung | 66,693 | 632 | 621,209.7 |
+| Aceh | 66,614 | 471 | 520,899.3 |
+| Lampung | 66,258 | 409 | 453,970.4 |
+| Sulawesi Selatan | 61,508 | 339 | 386,298.9 |
+| Sumatera Barat | 46,704 | 386 | 417,637.5 |
+| Jawa Barat | 39,451 | 94 | 171,786.4 |
+| Kalimantan Utara | 37,997 | 349 | 392,085.3 |
+| Jawa Tengah | 33,898 | 67 | 131,838.3 |
+| Bengkulu | 24,549 | 121 | 189,138.0 |
+| Gorontalo | 22,711 | 88 | 144,085.8 |
+| Kepulauan Riau | 22,632 | 201 | 197,108.4 |
+| Maluku Utara | 22,444 | 74 | 123,048.6 |
+| Sulawesi Barat | 18,125 | 111 | 127,565.6 |
+| Sulawesi Utara | 16,977 | 84 | 105,464.0 |
+| Papua Pegunungan | 13,096 | 105 | 105,708.8 |
+| Banten | 11,883 | 15 | 42,748.4 |
+| Papua Barat | 7,835 | 34 | 51,186.7 |
+| Papua | 7,048 | 11 | 39,377.1 |
+| Papua Tengah | 6,778 | 20 | 46,153.2 |
+| Papua Barat Daya | 4,847 | 12 | 26,812.3 |
+| Bali | 2,676 | 46 | 20,069.2 |
+| DKI Jakarta | 1,007 | 2 | 2,610.6 |
+| DI Yogyakarta | 863 | 0 | 2,748.2 |
+| Tidak Terpetakan | 114 | 0 | 574.6 |

@@ -14,5 +14,4 @@ KAFKA_TOPIC = os.getenv("KAFKA_TOPIC", "hotspot-stream")
 SPARK_UI_URL = os.getenv("SPARK_UI_URL", "http://localhost:4040")
 
 LAKE_PATH = Path(os.getenv("LAKE_PATH", ROOT / "data/lake/hotspot"))
-REF_GRID_PATH = Path(os.getenv("REF_GRID_PATH", ROOT / "data/ref_grid_provinsi.csv"))
 ANALYTICS_TTL_SECONDS = float(os.getenv("ANALYTICS_TTL_SECONDS", "30"))

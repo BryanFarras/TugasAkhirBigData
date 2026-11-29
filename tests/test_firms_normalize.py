@@ -5,7 +5,10 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-from storage.firms import RAW_COLUMNS, deduplicate, grid_id, normalize
+from storage.firms import (
+    RAW_COLUMNS, deduplicate, grid_id, normalize, province_cell_id, with_province,
+)
+from storage.geo import UNMAPPED, cell_id
 
 GOOD = dict(zip(RAW_COLUMNS, (
     "-3.47306", "111.92799", "327.38", "0.39", "0.36", "2026-09-21", "631", "N20",
@@ -53,6 +56,27 @@ def main() -> None:
         != F.col("grid_id")
     ).count()
     assert mismatches == 0, f"{mismatches} grid_id berbeda"
+
+    # Id sel provinsi di Spark harus identik dengan versi Python yang dipakai API.
+    cells_of = sample.select(
+        F.col("latitude").cast("double").alias("lat"), F.col("longitude").cast("double").alias("lon")
+    ).limit(10000)
+    different = [
+        r for r in cells_of.select("lat", "lon", province_cell_id(F.col("lat"), F.col("lon")).alias("c"))
+            .collect()
+        if r["c"] != cell_id(r["lat"], r["lon"])
+    ]
+    assert not different, different[:3]
+
+    reference = lambda name: spark.read.option("header", True).csv(f"file:///app/data/{name}")
+    points = spark.createDataFrame(
+        [(0.507, 101.448), (-8.493, 140.404), (0.0, 96.0)], "latitude double, longitude double"
+    )
+    named = with_province(points, reference("ref_province_cells.csv"), reference("ref_provinsi.csv"))
+    result = {(r["latitude"], r["provinsi"], r["pulau"]) for r in named.collect()}
+    assert result == {
+        (0.507, "Riau", "Sumatera"), (-8.493, "Papua Selatan", "Papua"), (0.0, UNMAPPED, UNMAPPED)
+    }, result
 
     print("TEST PASS firms normalize")
     spark.stop()
