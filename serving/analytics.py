@@ -11,6 +11,7 @@ from serving.errors import DataSourceUnavailable
 from serving.ref_grid import ref_frame
 from storage.hbase_sink import ALERT_CONFIDENCE, ALERT_MIN_FRP
 
+UNMAPPED = "Tidak Terpetakan"
 _COLUMNS = ["grid_id", "acq_date", "confidence", "frp"]
 _cache: tuple[float, pd.DataFrame] | None = None
 _cache_lock = threading.Lock()
@@ -27,7 +28,9 @@ def _read_lake() -> pd.DataFrame:
     frame["acq_date"] = pd.to_datetime(frame["acq_date"].astype(str))
     frame["frp"] = frame["frp"].astype(float)
     frame["critical"] = (frame["confidence"] == ALERT_CONFIDENCE) & (frame["frp"] >= ALERT_MIN_FRP)
-    return frame.merge(ref_frame()[["grid_id", "provinsi", "pulau"]], on="grid_id", how="left")
+    merged = frame.merge(ref_frame()[["grid_id", "provinsi", "pulau"]], on="grid_id", how="left")
+    # groupby membuang nilai kosong, jadi grid di luar tabel referensi diberi label.
+    return merged.fillna({"provinsi": UNMAPPED, "pulau": UNMAPPED})
 
 
 def _hotspots() -> pd.DataFrame:

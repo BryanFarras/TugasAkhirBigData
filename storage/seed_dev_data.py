@@ -7,6 +7,7 @@ Untuk pengembangan API dan dashboard. Jalankan dari root repo::
 import argparse
 import csv
 import itertools
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -38,13 +39,10 @@ def seed_parquet(csv_path: Path, lake: Path, limit: int | None, overwrite: bool)
         sys.exit(f"{lake} sudah berisi data. Pakai --overwrite-lake atau --skip-parquet.")
     started = time.perf_counter()
     frame = pd.read_csv(csv_path, nrows=limit, dtype={"acq_date": str, "acq_time": str})
-    frame.to_parquet(
-        lake,
-        partition_cols=["acq_date"],
-        compression="snappy",
-        index=False,
-        existing_data_behavior="delete_matching",
-    )
+    # Hanya folder partisi yang dihapus, supaya --lake yang salah tidak menghapus file lain.
+    for partition in lake.glob("acq_date=*"):
+        shutil.rmtree(partition)
+    frame.to_parquet(lake, partition_cols=["acq_date"], compression="snappy", index=False)
     print(f"Parquet: {len(frame):,} baris ke {lake} dalam {time.perf_counter() - started:.1f} detik")
 
 
