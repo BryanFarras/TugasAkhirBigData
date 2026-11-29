@@ -1,4 +1,4 @@
-# HBase 2.6.7 standalone (Master + RegionServer + ZooKeeper) + Thrift server for happybase.
+# HBase 2.6.7 standalone (Master + RegionServer + ZooKeeper) di atas HDFS, plus Thrift server.
 FROM eclipse-temurin:17-jdk-jammy
 
 ARG HBASE_VERSION=2.6.7
@@ -14,12 +14,14 @@ RUN set -eu; f="hbase-${HBASE_VERSION}-hadoop3-bin.tar.gz"; \
 
 ENV HBASE_HOME=/opt/hbase PATH=/opt/hbase/bin:$PATH
 
-# Local filesystem instead of HDFS, so the hsync capability check must be off.
+# Data dan WAL disimpan di HDFS; metadata ZooKeeper bawaan di volume /data.
 COPY <<EOF /opt/hbase/conf/hbase-site.xml
 <configuration>
-  <property><name>hbase.rootdir</name><value>file:///data/hbase</value></property>
+  <property><name>hbase.rootdir</name><value>hdfs://namenode:8020/hbase</value></property>
+  <property><name>hbase.cluster.distributed</name><value>false</value></property>
+  <property><name>hbase.tmp.dir</name><value>/data/tmp</value></property>
   <property><name>hbase.zookeeper.property.dataDir</name><value>/data/zookeeper</value></property>
-  <property><name>hbase.unsafe.stream.capability.enforce</name><value>false</value></property>
+  <property><name>dfs.replication</name><value>1</value></property>
 </configuration>
 EOF
 

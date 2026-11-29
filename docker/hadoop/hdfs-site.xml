@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- Satu DataNode, jadi satu replika. -->
+  <property><name>dfs.replication</name><value>1</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>file:///hadoop/name</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file:///hadoop/data</value></property>
+  <!-- Cluster pengembangan: Spark, Hive, dan HBase menulis dengan user berbeda. -->
+  <property><name>dfs.permissions.enabled</name><value>false</value></property>
+</configuration>

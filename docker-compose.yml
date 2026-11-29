@@ -1,3 +1,16 @@
+x-hadoop: &hadoop
+  image: apache/hadoop:3.4.1
+  # Named volume dimiliki root, jadi daemon HDFS dev dijalankan sebagai root.
+  user: root
+  networks:
+    - bigdata-net
+  restart: unless-stopped
+
+x-healthcheck: &healthcheck
+  interval: 10s
+  timeout: 10s
+  retries: 30
+
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
@@ -9,6 +22,9 @@ services:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
       ZOOKEEPER_SYNC_LIMIT: 2
+    volumes:
+      - zookeeper-data:/var/lib/zookeeper/data
+      - zookeeper-log:/var/lib/zookeeper/log
     networks:
       - bigdata-net
     restart: unless-stopped
@@ -33,18 +49,76 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       KAFKA_LOG_RETENTION_HOURS: 168
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:9092", "--list"]
     networks:
       - bigdata-net
     restart: unless-stopped
+
+  namenode:
+    <<: *hadoop
+    container_name: namenode
+    hostname: namenode
+    # Format hanya pada volume yang masih kosong.
+    command:
+      - bash
+      - -c
+      - "[ -d /hadoop/name/current ] || hdfs namenode -format -nonInteractive; exec hdfs namenode"
+    ports:
+      - "9870:9870" # NameNode Web UI
+    volumes:
+      - namenode-data:/hadoop/name
+      - ./docker/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./docker/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:9870/"]
+
+  datanode:
+    <<: *hadoop
+    container_name: datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+    volumes:
+      - datanode-data:/hadoop/data
+      - ./docker/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./docker/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:9864/"]
 
   hbase:
     build: ./docker/hbase
     image: bigdata-hbase:2.6.7
     container_name: hbase
     hostname: hbase
+    depends_on:
+      datanode:
+        condition: service_healthy
     ports:
       - "16010:16010" # HMaster Web UI
       - "9090:9090"   # HBase Thrift RPC server (FastAPI happybase)
+    environment:
+      HBASE_HEAPSIZE: 2G
+    volumes:
+      - hbase-data:/data
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          curl -fs http://localhost:16010/jmx | grep -qE '"tag.isActiveMaster" *: *"true"'
+          && exec 3<>/dev/tcp/localhost/9090
+    # Beri waktu HBase menutup region dengan bersih sebelum HDFS dimatikan.
+    stop_grace_period: 60s
     networks:
       - bigdata-net
     restart: unless-stopped
@@ -61,9 +135,42 @@ services:
       SERVICE_NAME: hiveserver2
     volumes:
       - ./data:/data
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/10000"]
     networks:
       - bigdata-net
     restart: unless-stopped
+
+  spark:
+    build: ./docker/spark
+    image: bigdata-spark:4.2.0
+    container_name: spark
+    hostname: spark
+    command: ["sleep", "infinity"]
+    init: true
+    depends_on:
+      kafka:
+        condition: service_healthy
+      datanode:
+        condition: service_healthy
+      hbase:
+        condition: service_healthy
+    ports:
+      - "4040:4040" # Spark UI (aktif selama ada job)
+    volumes:
+      - .:/app:ro
+    networks:
+      - bigdata-net
+    restart: unless-stopped
+
+volumes:
+  zookeeper-data:
+  zookeeper-log:
+  kafka-data:
+  namenode-data:
+  datanode-data:
+  hbase-data:
 
 networks:
   bigdata-net:
