@@ -63,3 +63,6 @@ yarn-error.log*
 *.swo
 .DS_Store
 Thumbs.db
+
+report/SCRIPT_VIDEO_PRESENTASI_DEMO.md
+report/SLIDE_PSENTASI_TUGAS_AKHIR.md

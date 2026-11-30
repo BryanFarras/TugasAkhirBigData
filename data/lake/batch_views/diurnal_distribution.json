@@ -1,0 +1,14 @@
+[
+  {
+    "daynight":"D",
+    "count":47450,
+    "total_frp":569967.1,
+    "avg_frp":12.01
+  },
+  {
+    "daynight":"N",
+    "count":52550,
+    "total_frp":162858.7,
+    "avg_frp":3.1
+  }
+]

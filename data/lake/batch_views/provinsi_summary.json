@@ -1,0 +1,234 @@
+[
+  {
+    "provinsi":"Kalimantan Tengah",
+    "hotspot_count":49420,
+    "total_frp":406005.8,
+    "avg_frp":8.22,
+    "max_frp":366.04,
+    "critical_count":970
+  },
+  {
+    "provinsi":"Kalimantan Barat",
+    "hotspot_count":10440,
+    "total_frp":75778.9,
+    "avg_frp":7.26,
+    "max_frp":159.84,
+    "critical_count":130
+  },
+  {
+    "provinsi":"Kalimantan Timur",
+    "hotspot_count":6400,
+    "total_frp":42149.1,
+    "avg_frp":6.59,
+    "max_frp":57.92,
+    "critical_count":50
+  },
+  {
+    "provinsi":"Papua Selatan",
+    "hotspot_count":5620,
+    "total_frp":36325.8,
+    "avg_frp":6.46,
+    "max_frp":68.74,
+    "critical_count":80
+  },
+  {
+    "provinsi":"Kalimantan Selatan",
+    "hotspot_count":3340,
+    "total_frp":24713.3,
+    "avg_frp":7.4,
+    "max_frp":154.39,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Sumatera Selatan",
+    "hotspot_count":3420,
+    "total_frp":20603.2,
+    "avg_frp":6.02,
+    "max_frp":76.67,
+    "critical_count":20
+  },
+  {
+    "provinsi":"Nusa Tenggara Timur",
+    "hotspot_count":2820,
+    "total_frp":15809.3,
+    "avg_frp":5.61,
+    "max_frp":45.22,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Kepulauan Bangka Belitung",
+    "hotspot_count":1720,
+    "total_frp":14924.9,
+    "avg_frp":8.68,
+    "max_frp":85.74,
+    "critical_count":30
+  },
+  {
+    "provinsi":"Nusa Tenggara Barat",
+    "hotspot_count":1390,
+    "total_frp":12465.3,
+    "avg_frp":8.97,
+    "max_frp":143.04,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Maluku",
+    "hotspot_count":2660,
+    "total_frp":11625.9,
+    "avg_frp":4.37,
+    "max_frp":27.11,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Sulawesi Tengah",
+    "hotspot_count":1180,
+    "total_frp":10852.5,
+    "avg_frp":9.2,
+    "max_frp":61.43,
+    "critical_count":40
+  },
+  {
+    "provinsi":"Sulawesi Tenggara",
+    "hotspot_count":1390,
+    "total_frp":10277.5,
+    "avg_frp":7.39,
+    "max_frp":112.28,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Papua Barat",
+    "hotspot_count":2230,
+    "total_frp":8571.2,
+    "avg_frp":3.84,
+    "max_frp":20.77,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Maluku Utara",
+    "hotspot_count":1720,
+    "total_frp":7172.5,
+    "avg_frp":4.17,
+    "max_frp":22.47,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Jawa Timur",
+    "hotspot_count":1440,
+    "total_frp":6093.8,
+    "avg_frp":4.23,
+    "max_frp":29.47,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Sulawesi Selatan",
+    "hotspot_count":760,
+    "total_frp":5921.2,
+    "avg_frp":7.79,
+    "max_frp":58.24,
+    "critical_count":20
+  },
+  {
+    "provinsi":"Jambi",
+    "hotspot_count":400,
+    "total_frp":3629.1,
+    "avg_frp":9.07,
+    "max_frp":43.21,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Sulawesi Utara",
+    "hotspot_count":660,
+    "total_frp":3595.1,
+    "avg_frp":5.45,
+    "max_frp":25.47,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Kalimantan Utara",
+    "hotspot_count":460,
+    "total_frp":3281.6,
+    "avg_frp":7.13,
+    "max_frp":31.51,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Gorontalo",
+    "hotspot_count":760,
+    "total_frp":2761.2,
+    "avg_frp":3.63,
+    "max_frp":16.71,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Lampung",
+    "hotspot_count":450,
+    "total_frp":2498.5,
+    "avg_frp":5.55,
+    "max_frp":17.94,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Papua Tengah",
+    "hotspot_count":210,
+    "total_frp":2297.7,
+    "avg_frp":10.94,
+    "max_frp":55.57,
+    "critical_count":10
+  },
+  {
+    "provinsi":"Jawa Barat",
+    "hotspot_count":530,
+    "total_frp":2195.3,
+    "avg_frp":4.14,
+    "max_frp":18.82,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Sumatera Utara",
+    "hotspot_count":110,
+    "total_frp":1198.2,
+    "avg_frp":10.89,
+    "max_frp":25.27,
+    "critical_count":20
+  },
+  {
+    "provinsi":"Jawa Tengah",
+    "hotspot_count":270,
+    "total_frp":840.5,
+    "avg_frp":3.11,
+    "max_frp":12.09,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Papua",
+    "hotspot_count":90,
+    "total_frp":552.3,
+    "avg_frp":6.14,
+    "max_frp":9.62,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Sumatera Barat",
+    "hotspot_count":10,
+    "total_frp":352.5,
+    "avg_frp":35.25,
+    "max_frp":35.25,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Riau",
+    "hotspot_count":70,
+    "total_frp":256.3,
+    "avg_frp":3.66,
+    "max_frp":11.68,
+    "critical_count":0
+  },
+  {
+    "provinsi":"Aceh",
+    "hotspot_count":30,
+    "total_frp":77.3,
+    "avg_frp":2.58,
+    "max_frp":3.39,
+    "critical_count":0
+  }
+]
