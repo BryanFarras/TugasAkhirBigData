@@ -24,3 +24,28 @@ python3 streaming/spark_streaming.py --starting-offsets latest --timeout 60
 # 4. Gunakan lokasi checkpoint khusus
 python3 streaming/spark_streaming.py --available-now --checkpoint-dir /tmp/karhutla_chk
 ```
+
+## Membuat Instance Baru (Jika Diperlukan Fresh / Terpisah)
+Jika ingin menyiapkan lingkungan eksekusi PySpark baru dari awal atau menjalankan *instance* job streaming paralel yang terisolasi:
+
+### 1. Membuat Environment Python & Java Baru (WSL2)
+```bash
+# Instalasi OpenJDK 17 (wajib untuk PySpark 4.2.0)
+sudo apt-get update && sudo apt-get install -y openjdk-17-jdk python3-venv
+
+# Membuat virtual environment baru & instalasi dependensi
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. Menjalankan Instance Streaming Job Baru (Checkpoint & Topic Terpisah)
+```bash
+# Membersihkan checkpoint lama atau menunjuk direktori checkpoint baru agar state mulai dari awal
+rm -rf /tmp/karhutla_chk_new
+python3 streaming/spark_streaming.py \
+  --topic hotspot-stream \
+  --checkpoint-dir /tmp/karhutla_chk_new \
+  --hbase-table hotspot \
+  --console-output
+```

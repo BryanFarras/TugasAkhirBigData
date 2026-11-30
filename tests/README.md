@@ -26,3 +26,17 @@ pytest tests/test_e2e_pipeline.py -v
 python3 tests/benchmark_latency.py
 python3 tests/benchmark_scalability.py
 ```
+
+## Membuat Instance / Environment Pengujian Baru (Terisolasi)
+Jika ingin menjalankan pengujian pada *environment* atau *cache* yang benar-benar bersih tanpa mencemari cache sebelumnya:
+
+```bash
+# 1. Menjalankan pytest dengan direktori cache baru & tanpa plugin cache lama
+pytest -o cache_dir=/tmp/pytest_cache_fresh -v -m "not tier4"
+
+# 2. Menjalankan suite di dalam virtual environment baru yang bersih
+python3 -m venv /tmp/venv_test
+source /tmp/venv_test/bin/activate
+pip install -r requirements.txt
+pytest -v -m "not tier4"
+```

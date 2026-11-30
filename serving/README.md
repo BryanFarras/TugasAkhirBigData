@@ -25,3 +25,15 @@ curl "http://localhost:8000/api/v1/prescriptive/action-plan?top_n=5"
 ```
 
 **Dokumentasi Interaktif Swagger UI:** Buka `http://localhost:8000/docs` di browser.
+
+## Membuat Instance Baru (Jika Diperlukan Fresh / Terpisah)
+Jika port `8000` sudah terpakai atau ingin menjalankan instance FastAPI baru dengan beberapa *worker* atau koneksi ke instance HBase tertentu:
+
+```bash
+# 1. Menjalankan instance API baru pada port berbeda (misal 8001) dengan 2 worker
+uvicorn serving.main:app --host 0.0.0.0 --port 8001 --workers 2
+
+# 2. Menjalankan instance API baru yang terhubung ke instance HBase khusus
+HBASE_HOST=localhost HBASE_PORT=9091 HBASE_TABLE=hotspot \
+  uvicorn serving.main:app --host 0.0.0.0 --port 8001
+```

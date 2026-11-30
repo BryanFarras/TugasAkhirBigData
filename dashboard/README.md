@@ -20,3 +20,12 @@ python3 -m py_compile dashboard/app.py
 ```
 
 **Akses Dashboard:** Buka `http://localhost:8501` di browser. *(Disarankan menjalankan layanan FastAPI pada port `8000` terlebih dahulu untuk mode Live REST API).*
+
+## Membuat Instance Baru (Jika Diperlukan Fresh / Terpisah)
+Jika port `8501` sudah digunakan atau ingin menjalankan instance Streamlit terpisah (misal untuk demo paralel atau terhubung ke instance FastAPI port `8001`):
+
+```bash
+# Menjalankan instance Streamlit baru pada port 8502 yang terhubung ke API port 8001
+SERVING_API_URL=http://localhost:8001/api/v1 \
+  streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8502 --server.headless true
+```

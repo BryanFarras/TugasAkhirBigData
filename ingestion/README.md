@@ -24,3 +24,24 @@ python3 ingestion/kafka_producer.py --max-messages 5000 --rate 0
 # 5. Verifikasi subsistem Kafka secara otomatis
 bash ingestion/verify_kafka.sh
 ```
+
+## Membuat Instance Baru (Jika Diperlukan Fresh / Terpisah)
+Jika kontainer Kafka belum ada, rusak, atau ingin membuat instance broker baru dari nol:
+
+### Opsi A: Menggunakan Docker Compose (Direkomendasikan)
+```bash
+# Hapus instance lama lalu buat ulang Zookeeper & Kafka yang bersih
+docker compose rm -sf zookeeper kafka
+docker compose up -d zookeeper kafka
+```
+
+### Opsi B: Membuat Instance Docker Standalone Baru (Mode KRaft / Tanpa Zookeeper)
+```bash
+# Membuat instance broker baru bernama 'broker-new' pada port 9092 (atau ganti ke 9093:9092 jika port 9092 sudah terpakai)
+docker run -d --name broker-new -p 9092:9092 apache/kafka:4.3.1
+
+# Jika ingin membuat topic baru pada instance tersebut:
+docker exec broker-new /opt/kafka/bin/kafka-topics.sh \
+  --create --bootstrap-server localhost:9092 \
+  --replication-factor 1 --partitions 3 --topic hotspot-stream
+```

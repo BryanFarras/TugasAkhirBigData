@@ -49,6 +49,12 @@ docker logs hbase --tail 50
 
 # Menghentikan seluruh layanan (tanpa menghapus image)
 docker compose down
+
+# Membuat ulang seluruh instance kontainer dari nol (fresh recreate)
+docker compose down && docker compose up -d --force-recreate
+
+# Membuat network Docker terisolasi secara manual jika menjalankan container standalone
+docker network create bigdata-net
 ```
 
 ---

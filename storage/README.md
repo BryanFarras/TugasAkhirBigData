@@ -46,3 +46,42 @@ python3 storage/build_parquet_lake.py --verify-only
 # Jalankan Batch Analytics (menghasilkan 7 berkas Parquet & JSON views)
 python3 storage/batch_analytics.py
 ```
+
+## Membuat Instance Baru (Jika Diperlukan Fresh / Terpisah)
+
+### 1. Membuat Instance Kontainer Apache HBase Baru
+```bash
+# Via Docker Compose (hapus container lama lalu buat baru)
+docker compose rm -sf hbase
+docker compose up -d hbase
+
+# Atau via Docker CLI standalone (ganti port 9091/16011 jika ingin instance kedua paralel)
+docker run -d --name hbase-new \
+  -p 9090:9090 -p 16010:16010 \
+  -e HBASE_MANAGES_ZK=true \
+  harisekhon/hbase:2.6
+
+# Inisialisasi ulang skema tabel pada instance baru
+python3 storage/hbase_sink.py --init-schema
+```
+
+### 2. Membuat Instance Kontainer Apache Hive Baru
+```bash
+# Via Docker Compose
+docker compose rm -sf hive
+docker compose up -d hive
+
+# Atau via Docker CLI standalone (dengan mount folder ./data ke /data)
+docker run -d --name hive-new \
+  -p 10000:10000 -p 10002:10002 \
+  -e SERVICE_NAME=hiveserver2 \
+  -v "$(pwd)/data:/data" \
+  apache/hive:4.2.1
+```
+
+### 3. Membuat Direktori Parquet Data Lake & Batch Views Baru
+```bash
+# Membangun instance Parquet Lake & Batch Views di folder terpisah
+python3 storage/build_parquet_lake.py --output data/lake/hotspots_parquet_v2
+python3 storage/batch_analytics.py --lake data/lake/hotspots_parquet_v2 --views data/lake/batch_views_v2
+```
