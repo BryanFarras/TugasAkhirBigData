@@ -26,6 +26,12 @@ def grid_id(latitude: float, longitude: float) -> str:
     return f"g{math.floor(latitude) + 90:03d}{math.floor(longitude):03d}"
 
 
+def grid_bounds(grid: str) -> dict:
+    """Sudut barat daya dan timur laut sebuah sel grid 1 derajat (kebalikan ``grid_id``)."""
+    south, west = int(grid[1:4]) - 90, int(grid[4:])
+    return {"lat_min": south, "lon_min": west, "lat_max": south + 1, "lon_max": west + 1}
+
+
 def cell_id(latitude: float, longitude: float) -> str:
     """Harus sama dengan ``storage.firms.province_cell_id`` di sisi Spark."""
     row = math.floor(latitude * CELLS_PER_DEGREE) + LAT_OFFSET

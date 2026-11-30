@@ -28,6 +28,15 @@ x-spark: &spark
     - bigdata-net
   restart: unless-stopped
 
+x-app: &app
+  build: ./docker/app
+  image: bigdata-app:1.0
+  volumes:
+    - .:/app:ro
+  networks:
+    - bigdata-net
+  restart: unless-stopped
+
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
@@ -203,6 +212,55 @@ services:
     healthcheck:
       <<: *healthcheck
       test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:4040/api/v1/applications"]
+
+  api:
+    <<: *app
+    container_name: api
+    hostname: api
+    command: ["uvicorn", "serving.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      HBASE_HOST: hbase
+      KAFKA_BOOTSTRAP: kafka:29092
+      SPARK_UI_URL: http://streaming:4040
+    depends_on:
+      hbase:
+        condition: service_healthy
+    ports:
+      - "8000:8000" # REST API dan Swagger UI (/docs)
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"
+
+  dashboard:
+    <<: *app
+    container_name: dashboard
+    hostname: dashboard
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.port=8501
+      - --server.address=0.0.0.0
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    environment:
+      API_URL: http://api:8000/api/v1
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8501:8501" # Dashboard Streamlit
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
 
 volumes:
   zookeeper-data:

@@ -33,6 +33,29 @@ class HotspotList(BaseModel):
     data: list[Hotspot]
 
 
+class ClusterAlert(BaseModel):
+    grid_id: str
+    window_start: str
+    window_end: str
+    hotspot_count: int
+    total_frp: float
+    max_frp: float
+    provinsi: str | None = None
+
+
+class ClusterAlertList(BaseModel):
+    count: int
+    data: list[ClusterAlert]
+
+
+class Coverage(BaseModel):
+    first_date: dt.date
+    last_date: dt.date
+    hotspot_count: int
+    satellites: list[str]
+    provinces: list[str]
+
+
 class ProvinceSummary(BaseModel):
     provinsi: str
     pulau: str
@@ -41,7 +64,9 @@ class ProvinceSummary(BaseModel):
     total_frp: float
     avg_frp: float
     max_frp: float
-    active_grids: int
+    active_days: int
+    wilayah_gambut: str | None = None
+    luas_gambut_ha: float | None = None
 
 
 class ProvinceList(BaseModel):
@@ -59,9 +84,66 @@ class TrendPoint(BaseModel):
 
 
 class TrendList(BaseModel):
-    granularity: Literal["daily", "weekly"]
+    granularity: Literal["daily", "weekly", "monthly", "yearly"]
     count: int
     data: list[TrendPoint]
+
+
+class GridCell(BaseModel):
+    grid_id: str
+    lat_min: float
+    lon_min: float
+    lat_max: float
+    lon_max: float
+
+
+class GridRisk(GridCell):
+    hotspot_count: int
+    critical_count: int
+    total_frp: float
+    max_frp: float
+    active_years: int
+    percentile: float
+    tingkat_rawan: str
+
+
+class GridRiskList(BaseModel):
+    count: int
+    data: list[GridRisk]
+
+
+class PriorityItem(GridCell):
+    priority_rank: int
+    provinsi: str
+    alert_level: str
+    score: float
+    hotspot_count: int
+    critical_count: int
+    total_frp: float
+    max_frp: float
+    wilayah_gambut: str | None = None
+    luas_gambut_ha: float | None = None
+    has_peat_data: bool
+    helicopters: int
+    ground_crews: int
+    water_liters: int
+
+
+class PriorityLevel(BaseModel):
+    name: str
+    min_score: float
+    helicopters: int
+    ground_crews: int
+    water_liters: int
+
+
+class PriorityList(BaseModel):
+    window_start: dt.date
+    window_end: dt.date
+    weights: dict[str, float]
+    levels: list[PriorityLevel]
+    count: int
+    data: list[PriorityItem]
 
 
 class ComponentStatus(BaseModel):

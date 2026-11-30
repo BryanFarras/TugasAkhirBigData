@@ -6,6 +6,9 @@
 Silver dibangun ulang dari arsip ditambah bronze yang ada saat itu, jadi setelah
 ``streaming/reset_pipeline.sh`` deteksi yang hanya ada di bronze ikut hilang.
 
+API menyimpan tabel gold di memori selama beberapa menit. Supaya hasil baru langsung
+tampil (misalnya saat demo), jalankan ``docker restart api`` setelah job selesai.
+
 Baris terakhir keluarannya ``BATCH_JSON=...`` dipakai oleh gerbang batch.
 """
 import argparse

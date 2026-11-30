@@ -1,4 +1,4 @@
-"""Pemeriksaan koneksi ke HBase, Kafka, Spark, dan Parquet lake."""
+"""Pemeriksaan koneksi ke HBase, Kafka, Spark, dan tabel gold."""
 import requests
 from confluent_kafka import KafkaException
 from confluent_kafka.admin import AdminClient
@@ -6,6 +6,9 @@ from confluent_kafka.admin import AdminClient
 from serving import config, hbase_repo
 from serving.errors import DataSourceUnavailable
 from storage.hbase_sink import TABLES
+from storage.serving_tables import GRID_PRIORITY, GRID_RISK, PROVINCE_DAILY
+
+GOLD_TABLES = (PROVINCE_DAILY, GRID_RISK, GRID_PRIORITY)
 
 
 def _status(ok: bool, detail: str) -> dict:
@@ -45,9 +48,16 @@ def check_spark() -> dict:
     return _status(bool(names), ", ".join(names) or "tidak ada aplikasi aktif")
 
 
-def check_lake() -> dict:
-    found = next(config.LAKE_PATH.rglob("*.parquet"), None) is not None
-    return _status(found, "berisi data" if found else f"tidak ada file di {config.LAKE_PATH}")
+def check_gold() -> dict:
+    """Hasil batch layer: ketiga tabel gold ada dan berisi."""
+    try:
+        empty = [t for t in GOLD_TABLES if not hbase_repo.read_table(t, limit=1)]
+        if empty:
+            return _status(False, f"tabel kosong: {', '.join(empty)}; jalankan job batch")
+        window_end = hbase_repo.read_table(GRID_PRIORITY, limit=1)[0]["window_end"]
+    except DataSourceUnavailable as error:
+        return _status(False, str(error))
+    return _status(True, f"prioritas dihitung sampai {window_end}")
 
 
 def report() -> dict:
@@ -55,7 +65,7 @@ def report() -> dict:
         "hbase": check_hbase(),
         "kafka": check_kafka(),
         "spark": check_spark(),
-        "parquet_lake": check_lake(),
+        "batch_gold": check_gold(),
     }
     healthy = all(component["ok"] for component in components.values())
     return {"status": "ok" if healthy else "degraded", "components": components}
